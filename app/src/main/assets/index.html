@@ -1,0 +1,855 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b1220">
+<title>Rutina puente · Rodilla izquierda y control motor</title>
+<style>
+:root{color-scheme:dark;--bg:#0b1220;--panel:#162238;--line:#30435e;--a:#53d6d0;--text:#f4f7fc;--muted:#aebdd1}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(150deg,#0b1220,#17263c);font:16px system-ui,Arial,sans-serif;color:var(--text)}
+main{max-width:850px;margin:auto;padding:max(16px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) max(24px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left))}.badges{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 6px}.btn-sm{flex:0 0 auto;display:inline-flex;align-items:center;gap:7px;padding:9px 14px;font-size:.88rem;border-radius:999px;border:1px solid #3f5d7b;background:#13263a;color:#dce8f5;font-weight:650;cursor:pointer;touch-action:manipulation;transition:background .15s,border-color .15s,color .15s}.btn-sm:active{transform:scale(.98)}.btn-sm.on{background:#0f4148;border-color:#53d6d0;color:#aef7f2;box-shadow:0 0 0 2px rgba(83,214,208,.18)}.btn-sm.warn{background:#342812;border-color:#d4a24d;color:#f8dfa8}.display-hint{color:var(--muted);font-size:.82rem;margin:0 0 12px;min-height:1.25em;line-height:1.35}h1{font-size:1.55rem;margin:10px 0 4px}.sub{color:var(--muted);margin:0 0 14px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:17px;padding:16px;margin:12px 0}
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:14px 0}.tabs button{background:#17253a}.tabs button.selected{background:#0b9e98;color:#041c22;border-color:#68e9e0}
+button{cursor:pointer;border:1px solid #4c6784;background:#263d58;color:white;padding:11px 13px;border-radius:11px;font-size:1rem;font-weight:650;flex:1}
+button.primary{background:#0b9e98;border-color:#0b9e98;color:#041c22}button:disabled{opacity:.4;cursor:default}
+.row{display:flex;justify-content:space-between;gap:10px;align-items:center}.label{font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:var(--a)}
+h2{font-size:1.2rem;margin:8px 0}.muted{color:var(--muted);font-size:.9rem}
+.clock{text-align:center;font-size:clamp(4.7rem,19vw,7.5rem);font-weight:800;font-variant-numeric:tabular-nums;line-height:1.2;margin:4px 0}
+.phase{text-align:center;font-size:1.2rem;font-weight:700;min-height:2.2em}.details{text-align:center;color:var(--muted);min-height:1.7em}
+.bar{height:11px;background:#314159;border-radius:20px;overflow:hidden;margin:13px 0}.fill{height:100%;width:0;background:var(--a);transition:width .12s linear}
+.buttons{display:flex;flex-wrap:wrap;gap:8px}.settings{display:grid;grid-template-columns:repeat(auto-fit,minmax(165px,1fr));gap:12px}
+label{display:flex;flex-direction:column;gap:5px;color:var(--muted);font-size:.9rem}input,select{background:#0b1727;border:1px solid #486078;color:white;border-radius:9px;padding:10px;font:inherit;width:100%}
+.check{flex-direction:row;align-items:center}.check input{width:auto}.note{background:#132b39;border-radius:9px;padding:11px;color:#cfe8e9;margin-top:10px}
+.kit{background:#102235;border:1px solid #2b4764;border-radius:12px;padding:11px 14px;color:#d8e6f3;font-size:.92rem;margin:0 0 12px}
+.kit strong{color:var(--a)}
+.list{display:grid;gap:7px}.item{background:#101c2f;border:1px solid #2b405a;padding:11px;border-radius:10px;text-align:left;width:100%;font-size:.93rem}.item.active{border-color:var(--a);background:#1a3b48}.item small{display:block;color:var(--muted);font-weight:400;margin-top:3px}
+.warning{border-left:3px solid #e3b15e;padding-left:12px;color:#e5d5b8}footer{padding:18px 0;color:var(--muted);font-size:.83rem}
+@media(max-width:430px){main{padding:11px}.panel{padding:13px}.buttons button{min-width:28%}}
+</style>
+</head>
+<body><main>
+<h1>Entrenador · Rutina puente</h1>
+<p class="sub">Rodilla izquierda, cadera y control motor · 100 % manos libres y sin bandas en los pies · Funciona sin internet</p>
+<div class="kit"><strong>Equipamiento general:</strong> colchoneta, silla estable, pared, almohada/toalla y mini-bandas circulares (cortas/anchas). 100 % manos libres y sin bandas en los pies.</div>
+<div class="badges"><button id="wakeBtn" class="btn-sm" type="button" aria-pressed="false">🌙 Pantalla normal</button></div>
+<p id="displayHint" class="display-hint">En la app Android usa bloqueo nativo de pantalla (FLAG_KEEP_SCREEN_ON) y voz nativa TextToSpeech.</p>
+<nav class="tabs" aria-label="Rutinas">
+<button id="tabMain" class="selected" type="button">Días principales<br><small>Bloque de 5 ejercicios</small></button>
+<button id="tabDaily" type="button">Días no principales<br><small>Pausa postural · 3 min</small></button>
+</nav>
+<section class="panel">
+<div class="row"><span class="label" id="routineLabel">Bloque de entrenamiento · 5 ejercicios</span><span class="muted" id="total">—</span></div>
+<h2 id="exercise">Preparación inicial</h2>
+<p id="instruction" class="muted">Las indicaciones y el equipamiento aparecen debajo del temporizador.</p>
+<div class="note"><strong id="phaseTitle">Fase del ejercicio</strong><div class="clock" id="clock">00:00</div><div class="phase" id="phase">Esperando</div><div class="details" id="details"></div></div>
+<div class="bar"><div class="fill" id="fill"></div></div>
+<div class="row muted"><span id="elapsed">Transcurrido: 00:00</span><span id="remaining">Restante: —</span></div>
+</section>
+<section class="panel">
+<div class="buttons">
+<button class="primary" id="start">▶ Iniciar</button><button id="pause" disabled>⏸ Pausar</button>
+<button id="previous">⏮ Anterior</button><button id="next">Siguiente ⏭</button><button id="reset">↺ Reiniciar</button>
+</div>
+<p class="muted" id="status">Los sonidos se activan al pulsar Iniciar.</p>
+</section>
+<section class="panel" id="exerciseInfo">
+<h2>Sobre este ejercicio</h2>
+<p id="exerciseDesc" class="muted">La descripción aparecerá aquí al seleccionar un ejercicio.</p>
+<p><strong>Dosis:</strong> <span id="dose" class="muted">—</span></p>
+<p><strong>Equipamiento:</strong> <span id="equipment" class="muted">—</span></p>
+</section>
+<section class="panel">
+<h2>Configuración</h2>
+<div class="settings">
+<label>Abducción de cadera<select id="abReps"><option value="10">10 repeticiones por lado</option><option value="11">11 repeticiones por lado</option><option value="12" selected>12 repeticiones por lado</option></select></label>
+<label>Descanso abducción (s)<select id="abRest"><option value="45">45 s</option><option value="50" selected>50 s</option><option value="60">60 s</option></select></label>
+<label>Puente de glúteos largo<select id="bridgeReps"><option value="10">10 repeticiones</option><option value="11">11 repeticiones</option><option value="12" selected>12 repeticiones</option></select></label>
+<label>Media sentadilla a silla<select id="sqReps"><option value="10">10 repeticiones</option><option value="11">11 repeticiones</option><option value="12" selected>12 repeticiones</option></select></label>
+<label>Tiempo para cambiar de posición (s)<input id="transition" type="number" min="0" max="60" value="15"></label>
+<label>Volumen<select id="volume"><option value="0.35">Normal</option><option value="0.15">Bajo</option><option value="0.65">Alto</option><option value="0">Silencio</option></select></label>
+<label class="check"><input id="voice" type="checkbox" checked> Anunciar ejercicios y fases</label>
+<label class="check"><input id="lastbeep" type="checkbox" checked> Pitido en los últimos 0,5 s de cada fase</label>
+<label class="check"><input id="keepScreen" type="checkbox" checked> Mantener pantalla encendida mientras corre</label>
+<label class="check"><input id="keepScreenPaused" type="checkbox"> Mantener encendida también en pausa</label>
+</div>
+<p class="muted">Cada movimiento tiene fases independientes. El reloj cuenta la fase actual y anuncia el cambio. Los descansos se cronometran completos; en ejercicios de pie, el descanso es sentado.</p>
+</section>
+
+<section class="panel"><h2>Ejercicios de esta pestaña</h2><div id="list" class="list"></div></section>
+<section class="panel">
+<p class="warning"><strong>Reglas de control:</strong> molestia leve de hasta 3/10 únicamente si no aumenta durante las 24 horas siguientes ni deja rigidez o hinchazón. Si aparece dolor agudo, tirón en la pata de ganso o detrás de la rodilla, reducí rango o detené el ejercicio. Respetá el formato 100 % manos libres y sin bandas en los pies; no agregues carga para brazos, codo derecho ni hombros por fuera de lo indicado en kinesiología. En las sentadillas y transferencias de peso, mantené micro-flexión constante sin trabar las rodillas.</p>
+<p class="muted">La rutina principal reproduce el bloque de 5 ejercicios: 1) movilidad dorsal suave en silla (entrada en calor, 2 min), 2) abducción de cadera de costado contra la pared con mini-banda sobre rodillas, 3) puente de glúteos largo sobre talones, 4) media sentadilla a silla sin trabar rodillas, y 5) transferencia de peso frente al espejo (5A) + Dead Bug solo de piernas (5B).</p>
+</section>
+<footer>Mantené la pestaña visible para mayor precisión. En la app Android, el botón «Pantalla normal / Pantalla activa» usa FLAG_KEEP_SCREEN_ON y la voz usa el motor TextToSpeech nativo del teléfono (funciona sin internet). El archivo funciona localmente, sin conexión a internet. No reemplaza la evaluación ni las indicaciones de CENIT/kinesiología.</footer>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+let audio=null,segments=[],idx=0,running=false,started=false,remaining=0,deadline=0,interval=null,lastBeep=-1,mode='main',exercises=[];
+let wakeLock=null,manualKeepOn=false,wakeReqToken=0;
+let ttsToken=0,ttsTimer=null,currentUtterance=null,segStartMs=0,nativeTtsCbs={};
+const ANNOUNCE_MIN_MS=2000,ANNOUNCE_PAD_MS=1000,ANNOUNCE_CAP_MS=6000,ANNOUNCE_EST_SEC=3;
+const fmt=s=>{s=Math.max(0,Math.ceil(s));return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')};
+
+const mainExercises=[
+{
+ id:'1',
+ name:'Movilidad dorsal suave en silla (Entrada en calor — 2 min)',
+ cueName:'Movilidad dorsal en silla',
+ pos:'Sentado en silla',
+ dose:'2x8 repeticiones lentas (~2 min total).',
+ desc:'Sentado derecho, brazos cruzados flojos sobre el pecho (sin exigir el codo derecho). Inhalá abriendo el pecho hacia arriba apoyando la espalda alta en el respaldo sin arquear la cintura; exhalá volviendo.',
+ type:'reps',
+ equipment:'Silla estable con respaldo. 100 % manos libres.',
+ series:2,
+ reps:8,
+ phases:[
+  ['Inhalar · abrir pecho hacia arriba (sin arquear cintura)',3,'Inhalar'],
+  ['Exhalar · volver lento',3,'Exhalar']
+ ],
+ rest:24
+},
+{
+ id:'2',
+ name:'Abducción de cadera de costado contra la pared (Glúteo medio)',
+ cueName:'Abducción de cadera',
+ pos:'Acostado de costado contra la pared',
+ dose:'3x10–12 por lado (descanso 45–60 s). Empezá siempre por la pierna derecha e igual volumen con la izquierda.',
+ desc:'Espalda, cola y talones pegados a la pared, toallita doblada bajo la cintura de abajo y mini-banda 3 cm por encima de las rodillas. Al acostarte sobre tu lado derecho, apoyá el brazo derecho relajado hacia adelante sobre una almohada para no comprimir el codo. Subí la pierna estirada 15–20 cm deslizando el talón por la pared con la punta del pie mirando al frente (1 s arriba, 1 s pausa, 3 s bajada). Empezá siempre por la pierna derecha y hacé igual volumen con la izquierda.',
+ type:'bilateral',
+ equipment:'Colchoneta, pared, toallita doblada bajo la cintura, almohada para apoyar el brazo derecho y mini-banda circular corta/ancha 3 cm por encima de las rodillas (sin bandas en los pies).',
+ series:3,
+ repsId:'abReps',
+ restId:'abRest',
+ sideLabels:['Pierna derecha','Pierna izquierda'],
+ sideSwitchLabel:'Cambiar a pierna izquierda · brazo derecho en almohada',
+ sideSwitchDuration:10,
+ phases:[
+  ['Subir pierna estirada (15–20 cm)',1,'Subir'],
+  ['Pausa arriba',1,'Pausa'],
+  ['Bajar lento por la pared',3,'Bajar']
+ ],
+ rest:50
+},
+{
+ id:'3',
+ name:'Puente de glúteos largo sobre talones (Isquiosurales + Glúteo mayor)',
+ cueName:'Puente largo sobre talones',
+ pos:'Acostado boca arriba',
+ dose:'3x10–12 (descanso 60 s).',
+ desc:'Boca arriba, brazos flojos a los costados, apoyando solo los talones un paso más adelante de lo habitual (puntas levantadas para no cargar el dedo gordo derecho). Subí la cadera 10–12 cm manteniendo la curva lumbar natural (sin exagerar retroversión), sostené 2 s sintiendo la parte trasera de los muslos y bajá en 3 s apoyando ambos lados parejos. Es el freno muscular directo contra el bloqueo posterior de la rodilla.',
+ type:'reps',
+ equipment:'Colchoneta. 100 % manos libres, apoyando solo los talones.',
+ series:3,
+ repsId:'bridgeReps',
+ phases:[
+  ['Subir cadera 10–12 cm (curva lumbar natural)',2,'Subir'],
+  ['Sostener arriba · sentir isquiosurales',2,'Pausa'],
+  ['Bajar parejo y lento',3,'Bajar']
+ ],
+ rest:60
+},
+{
+ id:'4',
+ name:'Media sentadilla a silla sin trabar rodillas (Tolerancia de rodilla izquierda)',
+ cueName:'Media sentadilla a silla',
+ pos:'De pie · descanso sentado en la misma silla',
+ dose:'3x10–12 (descanso 60 s sentado en la misma silla).',
+ desc:'Pies paralelos ancho de hombros, peso 50/50 en talón y mediopié, brazos cruzados flojos. Bajá lento en 3 s hasta apoyar suavemente en la silla (1 s de pausa), subí parejo y frená justo antes de trabar las rodillas (micro-flexión constante).',
+ type:'reps',
+ equipment:'Silla estable (para el apoyo suave y el descanso sentado). 100 % manos libres.',
+ series:3,
+ repsId:'sqReps',
+ phases:[
+  ['Bajar lento hasta la silla',3,'Bajar'],
+  ['Pausa · apoyo suave en silla',1,'Pausa'],
+  ['Subir parejo sin trabar rodillas',2,'Subir']
+ ],
+ rest:60,
+ restName:'Descanso sentado en la misma silla'
+},
+{
+ id:'5A',
+ name:'Transferencia de peso frente al espejo',
+ cueName:'Transferencia de peso',
+ pos:'De pie frente al espejo · descanso sentado',
+ dose:'2x60 s (descanso sentado).',
+ desc:'Pelvis atrás sobre talones, rodillas blandas, lado derecho de la pelvis nivelado; trasladá ~65 % del peso a derecha (3 s), centro 50/50, ~65 % a izquierda vigilando que la rodilla izquierda no se trabe ni se hunda hacia adentro.',
+ type:'timed',
+ equipment:'Espejo y silla estable cercana para el descanso sentado. 100 % manos libres.',
+ series:2,
+ duration:60,
+ phases:[
+  ['Trasladar ~65 % del peso a derecha',3,'Derecha'],
+  ['Centro 50/50',1,'Centro'],
+  ['Trasladar ~65 % del peso a izquierda (rodilla alineada)',3,'Izquierda'],
+  ['Centro 50/50',1,'Centro']
+ ],
+ rest:60,
+ restName:'Descanso sentado'
+},
+{
+ id:'5B',
+ name:'Dead Bug solo de piernas',
+ cueName:'Dead Bug de piernas',
+ pos:'Acostado boca arriba',
+ dose:'3x8 por lado (alternando piernas).',
+ desc:'Boca arriba, brazos quietos en el piso, deslizá o extendé una pierna en 3 s manteniendo la cintura estable y neutra.',
+ type:'alternating',
+ equipment:'Colchoneta. Brazos quietos en el piso, 100 % manos libres.',
+ series:3,
+ reps:8,
+ sideLabels:['Pierna derecha','Pierna izquierda'],
+ phases:[
+  ['Deslizar / extender pierna (cintura neutra)',3],
+  ['Volver con control',2,'Volver']
+ ],
+ rest:45
+}
+];
+
+const dailyExercises=[
+{
+ id:'1',
+ name:'Movilidad dorsal suave en silla',
+ pos:'Sentado en silla',
+ dose:'1 minuto (repeticiones lentas y suaves).',
+ desc:'Sentado derecho, brazos cruzados flojos sobre el pecho (sin exigir el codo derecho). Inhalá abriendo el pecho hacia arriba apoyando la espalda alta en el respaldo sin arquear la cintura; exhalá volviendo.',
+ type:'timed',
+ equipment:'Silla estable con respaldo. 100 % manos libres.',
+ duration:60,
+ phases:[
+  ['Inhalar · abrir pecho hacia arriba',3,'Inhalar'],
+  ['Exhalar · volver y relajar',5,'Exhalar']
+ ]
+},
+{
+ id:'2',
+ name:'Chequeo postural frente al espejo',
+ pos:'De pie',
+ dose:'2 minutos.',
+ desc:'De perfil y de frente: llevá la pelvis atrás sobre los talones, mantené las rodillas blandas sin trabar y nivelá el lado derecho de la pelvis. Respiración tranquila y hombros bajos.',
+ type:'timed',
+ equipment:'Espejo y una silla estable cercana si necesitás descansar.',
+ duration:120,
+ phases:[
+  ['Perfil · pelvis atrás sobre talones',20,'Perfil'],
+  ['Frente · rodillas blandas y pelvis nivelada',20,'Frente'],
+  ['Mantener postura y respirar',20,'Mantener']
+ ]
+}
+];
+
+function add(exIndex,name,duration,kind='work',meta={}){if(duration>0)segments.push({exIndex,name,duration,kind,...meta})}
+
+function segPlannedDur(s){
+ return s.actualDuration!==undefined?s.actualDuration:(s.plannedDuration!==undefined?s.plannedDuration:s.duration);
+}
+
+function totalPlannedSec(){
+ return segments.reduce((a,s)=>a+segPlannedDur(s),0);
+}
+
+function announceLabelFor(e,hasTransition){
+ const spokenName=e.cueName||e.name;
+ if(hasTransition)return 'Comenzamos '+spokenName;
+ const idSpoken=String(e.id||'').replace('A',' A').replace('B',' B');
+ return 'Ejercicio '+idSpoken+'. '+spokenName;
+}
+
+function build(){
+ segments=[];
+ const transition=Math.max(0,Math.min(60,Number($('transition').value)||0));
+ exercises.forEach((e,i)=>{
+  const hasTrans=Boolean(i&&transition);
+  if(hasTrans)add(i,'Preparar posición · '+e.pos,transition,'transition');
+  if(mode==='main'){
+   const spokenName=e.cueName||e.name;
+   add(i,'Anuncio · '+spokenName,ANNOUNCE_CAP_MS/1000,'announce',{
+    cueText:announceLabelFor(e,hasTrans),
+    plannedDuration:ANNOUNCE_EST_SEC,
+    hasTransition:hasTrans
+   });
+  }
+  const restDur=e.restId?Number($(e.restId).value):(e.rest||0);
+  if(e.type==='timed'){
+   const sets=e.series||1;
+   for(let set=1;set<=sets;set++){
+    let elapsed=0,cycle=0;
+    while(elapsed<e.duration){
+     cycle++;
+     for(const [name,d,cue] of e.phases){
+      if(elapsed>=e.duration)break;
+      const actual=Math.min(d,e.duration-elapsed);
+      add(i,name,actual,'work',{cue,series:sets>1?set:undefined,totalSeries:sets>1?sets:undefined,rep:cycle});
+      elapsed+=actual;
+     }
+    }
+    if(set<sets)add(i,e.restName||'Descanso sentado',restDur,'rest',{series:set,totalSeries:sets});
+   }
+   return;
+  }
+  const sets=e.series||1;
+  const reps=e.repsId?Number($(e.repsId).value):(e.reps||1);
+  for(let set=1;set<=sets;set++){
+   if(e.type==='alternating'){
+    const sides=e.sideLabels||['Pierna derecha','Pierna izquierda'];
+    for(let r=1;r<=reps;r++){
+     sides.forEach((sideLabel,si)=>{
+      e.phases.forEach(([name,d,cue],pi)=>{
+       const phaseCue=cue||(si===0?'Derecha':'Izquierda');
+       const phaseName=pi===0?(name+' · '+sideLabel):name;
+       add(i,phaseName,d,'work',{cue:phaseCue,series:set,totalSeries:sets,rep:r,totalReps:reps,side:sideLabel});
+      });
+     });
+    }
+   }else{
+    const sides=e.type==='bilateral'?(e.sideLabels||['Pierna derecha','Pierna izquierda']):[null];
+    for(let si=0;si<sides.length;si++){
+     if(si)add(i,e.sideSwitchLabel||('Cambiar de lado · '+sides[si]),e.sideSwitchDuration||10,'transition',{sideSwitch:true});
+     for(let r=1;r<=reps;r++){
+      e.phases.forEach(([name,d,cue])=>add(i,name,d,'work',{cue,series:set,totalSeries:sets,rep:r,totalReps:reps,side:sides[si]}));
+     }
+    }
+   }
+   if(set<sets)add(i,e.restName||(e.pos.includes('De pie')?'Descanso sentado':'Descanso'),restDur,'rest',{series:set,totalSeries:sets});
+  }
+ });
+ renderList();
+ $('total').textContent=(mode==='main'?'~':'')+fmt(totalPlannedSec());
+}
+
+function renderList(){
+ const box=$('list');box.replaceChildren();
+ exercises.forEach((e,i)=>{
+  const dur=segments.filter(s=>s.exIndex===i).reduce((a,s)=>a+segPlannedDur(s),0);
+  const b=document.createElement('button');
+  b.className='item';b.dataset.i=i;
+  const st=document.createElement('strong');
+  st.textContent=e.id+'. '+e.name;
+  const sm=document.createElement('small');
+  sm.textContent=e.pos+' · '+(mode==='main'?'~':'')+fmt(dur);
+  b.appendChild(st);
+  b.appendChild(sm);
+  b.onclick=()=>jump(i);
+  box.appendChild(b);
+ });
+}
+
+function sound(freq=850,dur=.12,delay=0){
+ if(Number($('volume').value)===0)return;
+ try{
+  audio=audio||new(window.AudioContext||window.webkitAudioContext)();
+  if(audio.state==='suspended')audio.resume();
+  const t=audio.currentTime+delay,o=audio.createOscillator(),g=audio.createGain();
+  o.type='sine';o.frequency.value=freq;
+  g.gain.setValueAtTime(.0001,t);
+  g.gain.exponentialRampToValueAtTime(Number($('volume').value),t+.012);
+  g.gain.exponentialRampToValueAtTime(.0001,t+dur);
+  o.connect(g);g.connect(audio.destination);
+  o.start(t);o.stop(t+dur+.02);
+ }catch(e){}
+}
+
+function stopSpeech(){
+ ttsToken++;
+ if(ttsTimer){clearTimeout(ttsTimer);ttsTimer=null}
+ currentUtterance=null;
+ nativeTtsCbs={};
+ try{
+  if(window.AndroidTTS&&typeof window.AndroidTTS.stop==='function'){window.AndroidTTS.stop()}
+  if('speechSynthesis'in window)speechSynthesis.cancel();
+ }catch(e){}
+}
+
+window.__onNativeTTSDone=function(tok){
+ const id=Number(tok);
+ const cb=nativeTtsCbs[id];
+ delete nativeTtsCbs[id];
+ if(typeof cb==='function')cb(id);
+};
+
+function speak(t,onDone,delayMs=50){
+ const myToken=++ttsToken;
+ if(ttsTimer){clearTimeout(ttsTimer);ttsTimer=null}
+ currentUtterance=null;
+ nativeTtsCbs={};
+ const finish=()=>{if(myToken===ttsToken&&typeof onDone==='function')onDone(myToken)};
+ if(!$('voice').checked){
+  if(typeof onDone==='function')finish();
+  return myToken;
+ }
+ try{
+  if(window.AndroidTTS&&typeof window.AndroidTTS.speak==='function'){
+   if(typeof onDone==='function'){
+    nativeTtsCbs[myToken]=(doneTok)=>{if(doneTok===ttsToken)onDone(doneTok)};
+   }
+   ttsTimer=setTimeout(()=>{
+    ttsTimer=null;
+    if(myToken!==ttsToken){delete nativeTtsCbs[myToken];return}
+    try{window.AndroidTTS.speak(String(t),String(myToken))}
+    catch(e){delete nativeTtsCbs[myToken];finish()}
+   },Math.max(0,delayMs));
+   return myToken;
+  }
+  if(!('speechSynthesis'in window)){
+   if(typeof onDone==='function')finish();
+   return myToken;
+  }
+  speechSynthesis.cancel();
+  // Pequeno margen (50 ms) tras cancel() para evitar que Chrome Android descarte la locucion.
+  ttsTimer=setTimeout(()=>{
+   ttsTimer=null;
+   if(myToken!==ttsToken)return;
+   try{
+    const u=new SpeechSynthesisUtterance(String(t));
+    u.lang='es-AR';u.rate=1.05;
+    currentUtterance=u;
+    let settled=false;
+    const settle=()=>{
+     if(settled)return;
+     settled=true;
+     if(currentUtterance===u)currentUtterance=null;
+     if(myToken===ttsToken&&typeof onDone==='function')onDone(myToken);
+    };
+    u.onend=settle;
+    u.onerror=settle;
+    speechSynthesis.speak(u);
+   }catch(e){
+    currentUtterance=null;
+    finish();
+   }
+  },Math.max(0,delayMs));
+ }catch(e){
+  finish();
+ }
+ return myToken;
+}
+
+function setDisplayHint(text){
+ const h=$('displayHint');if(h)h.textContent=text;
+}
+
+function setWakeUI(state,label,hint){
+ const b=$('wakeBtn');
+ if(b){
+  b.className='btn-sm'+(state==='on'?' on':state==='warn'?' warn':'');
+  b.setAttribute('aria-pressed',state==='on'?'true':'false');
+  b.textContent=label;
+ }
+ if(hint!==undefined)setDisplayHint(hint);
+}
+
+function shouldKeepScreenOn(){
+ if(manualKeepOn)return true;
+ const keepRun=$('keepScreen')?$('keepScreen').checked:true;
+ const keepPause=$('keepScreenPaused')?$('keepScreenPaused').checked:false;
+ if(!keepRun)return false;
+ if(running)return true;
+ if(started&&keepPause)return true;
+ return false;
+}
+
+function isWakeLockAvailable(){
+ return Boolean('wakeLock'in navigator&&navigator.wakeLock&&typeof navigator.wakeLock.request==='function');
+}
+
+function releaseWakeLock(){
+ if(!wakeLock)return;
+ const oldLock=wakeLock;
+ wakeLock=null;
+ try{const r=oldLock.release();if(r&&r.catch)r.catch(()=>{})}catch(e){}
+}
+
+function hasNativeScreen(){
+ return Boolean(window.AndroidScreen&&typeof window.AndroidScreen.setKeepOn==='function');
+}
+
+function syncWakeLock(){
+ const want=shouldKeepScreenOn();
+ const token=++wakeReqToken;
+
+ if(hasNativeScreen()){
+  releaseWakeLock();
+  try{
+   window.AndroidScreen.setKeepOn(want);
+   if(want)setWakeUI('on','🔆 Pantalla fija (APK)','FLAG_KEEP_SCREEN_ON activo: el display permanece encendido mientras corrés la rutina.');
+   else setWakeUI('off','🌙 Pantalla normal','Pantalla normal: el celular puede apagarse según el tiempo de espera de Android.');
+  }catch(e){
+   setWakeUI('warn','⚠️ Error de pantalla','No se pudo cambiar el estado nativo de la pantalla.');
+  }
+  return;
+ }
+
+ if(!want){
+  releaseWakeLock();
+  setWakeUI('off','🌙 Pantalla normal','Pantalla normal: el celular puede apagarse según el tiempo de espera de Android.');
+  return;
+ }
+
+ if(!isWakeLockAvailable()){
+  setWakeUI(
+   'warn',
+   '⚠️ Wake Lock no disponible',
+   'Este navegador o archivo local no expone Screen Wake Lock (requiere HTTPS o localhost). Usá Tiempo de espera / Display Assistant de Samsung.'
+  );
+  return;
+ }
+
+ if(wakeLock){
+  setWakeUI('on','🔆 Pantalla activa','Screen Wake Lock activo mientras esta pestaña permanezca visible.');
+  return;
+ }
+
+ if(document.visibilityState!=='visible'){
+  return;
+ }
+
+ try{
+  navigator.wakeLock.request('screen').then(lock=>{
+   if(token!==wakeReqToken||!shouldKeepScreenOn()){
+    try{const r=lock.release();if(r&&r.catch)r.catch(()=>{})}catch(e){}
+    return;
+   }
+   wakeLock=lock;
+   lock.addEventListener('release',()=>{
+    if(wakeLock===lock)wakeLock=null;
+    if(!shouldKeepScreenOn()){
+     setWakeUI('off','🌙 Pantalla normal','Pantalla normal: el celular puede apagarse según el tiempo de espera de Android.');
+    }else if(document.visibilityState==='visible'){
+     setWakeUI('warn','⚠️ Wake Lock liberado','El sistema liberó el bloqueo (ahorro de batería o foco perdido). Tocá para reintentar.');
+    }
+   });
+   setWakeUI('on','🔆 Pantalla activa','Screen Wake Lock activo mientras esta pestaña permanezca visible.');
+  }).catch(err=>{
+   if(token!==wakeReqToken||!shouldKeepScreenOn())return;
+   const reason=err&&err.name?err.name:'rechazado';
+   setWakeUI(
+    'warn',
+    '⚠️ Wake Lock bloqueado',
+    'El sistema rechazó Wake Lock ('+reason+'). Verificá ahorro de batería, abrí por HTTPS/localhost o subí Tiempo de espera en Android.'
+   );
+  });
+ }catch(e){
+  setWakeUI(
+   'warn',
+   '⚠️ Wake Lock no disponible',
+   'No se pudo activar Screen Wake Lock aquí. Usá Tiempo de espera / Display Assistant de Samsung o alojá el HTML por HTTPS.'
+  );
+ }
+}
+
+function toggleWakeButton(){
+ // En navegador, si deberia estar activo pero no hay sentinel (fallo o liberado), reintentar al tocar.
+ if(!hasNativeScreen()&&shouldKeepScreenOn()&&!wakeLock){
+  manualKeepOn=true;
+  syncWakeLock();
+  return;
+ }
+ if(shouldKeepScreenOn()){
+  manualKeepOn=false;
+  if(running&&$('keepScreen'))$('keepScreen').checked=false;
+  if(started&&!running&&$('keepScreenPaused'))$('keepScreenPaused').checked=false;
+  syncWakeLock();
+ }else{
+  manualKeepOn=true;
+  if(running&&$('keepScreen'))$('keepScreen').checked=true;
+  syncWakeLock();
+ }
+}
+
+function shortCue(s){
+ if(s.cue)return s.cue;
+ const t=s.name.toLowerCase();
+ if(t.includes('inhal'))return 'Inhalar';
+ if(t.includes('exhal'))return 'Exhalar';
+ if(t.includes('pausa')||t.includes('sostener')||t.includes('apoyo'))return 'Pausa';
+ if(t.includes('subir'))return 'Subir';
+ if(t.includes('bajar'))return 'Bajar';
+ if(t.includes('volver'))return 'Volver';
+ if(t.includes('derecha'))return 'Derecha';
+ if(t.includes('izquierda'))return 'Izquierda';
+ if(t.includes('centro'))return 'Centro';
+ if(t.includes('perfil'))return 'Perfil';
+ if(t.includes('frente'))return 'Frente';
+ if(t.includes('mantener'))return 'Mantener';
+ return 'Continuar';
+}
+
+function enter(){
+ const s=segments[idx];if(!s)return;lastBeep=-1;
+ const e=exercises[s.exIndex],prev=segments[idx-1];
+
+ // Fase dedicada de pre-anuncio (solo en Días principales)
+ if(s.kind==='announce'){
+  segStartMs=Date.now();
+  s.dynamicTotalSec=undefined;
+  deadline=segStartMs+ANNOUNCE_CAP_MS;
+  remaining=ANNOUNCE_CAP_MS/1000;
+  sound(720,.14);sound(1000,.17,.23);
+  const currentIdx=idx;
+  const currentSeg=s;
+  speak(currentSeg.cueText,(tok)=>{
+   if(!running||idx!==currentIdx||segments[idx]!==currentSeg||tok!==ttsToken)return;
+   const now=Date.now();
+   const targetEnd=Math.min(
+    segStartMs+ANNOUNCE_CAP_MS,
+    Math.max(segStartMs+ANNOUNCE_MIN_MS,now+ANNOUNCE_PAD_MS)
+   );
+   deadline=targetEnd;
+   currentSeg.dynamicTotalSec=Math.max(0.1,(targetEnd-segStartMs)/1000);
+   remaining=Math.max(0,(deadline-now)/1000);
+   display();
+  },300);
+  // Si la voz esta desactivada o no hay TTS, usar minimo 2 s exactos sin esperar el tope de 6 s
+  const hasNativeTts=Boolean(window.AndroidTTS&&typeof window.AndroidTTS.speak==='function');
+  if(!$('voice').checked||(!hasNativeTts&&!('speechSynthesis'in window))){
+   deadline=segStartMs+ANNOUNCE_MIN_MS;
+   s.dynamicTotalSec=ANNOUNCE_MIN_MS/1000;
+   remaining=ANNOUNCE_MIN_MS/1000;
+  }
+  return;
+ }
+
+ if(s.kind==='transition'){
+  sound(650,.12);sound(920,.15,.2);
+  if(s.sideSwitch){speak(s.name+'. '+s.duration+' segundos.');return}
+  const spokenName=mode==='main'?(e.cueName||e.name):e.name;
+  speak('Siguiente: '+spokenName+'. '+s.name+'. '+s.duration+' segundos.');
+  return;
+ }
+ if(s.kind==='rest'){
+  sound(600,.14);
+  speak(s.name+'. '+s.duration+' segundos.');
+  return;
+ }
+
+ const cue=shortCue(s);
+ if(mode==='main'){
+  // En Días principales, el nombre ya fue anunciado en la fase 'announce' o en sideSwitch.
+  if(prev&&prev.kind==='transition'&&prev.sideSwitch){
+   sound(760,.12);
+   speak(cue);
+  }else{
+   speak(cue);
+  }
+  return;
+ }
+
+ // Comportamiento intacto para Días no principales
+ const isFirstWorkOfExercise=!prev||prev.exIndex!==s.exIndex||(prev.kind==='transition'&&!prev.sideSwitch);
+ if(isFirstWorkOfExercise){
+  sound(720,.14);sound(1000,.17,.23);
+  const startLabel=prev&&prev.kind==='transition'?('Comenzamos. '+cue):(e.name+'. '+cue);
+  speak(startLabel);
+ }else if(prev&&prev.kind==='transition'&&prev.sideSwitch){
+  sound(760,.12);
+  speak((s.side?s.side+'. ':'')+cue);
+ }else{
+  speak(cue);
+ }
+}
+
+function display(){
+ const s=segments[idx];
+ if(!s){
+  $('exercise').textContent='Rutina completada';
+  $('instruction').textContent='Terminaste la secuencia.';
+  $('exerciseDesc').textContent='Completaste todos los ejercicios de esta pestaña.';
+  $('dose').textContent='—';
+  $('equipment').textContent='—';
+  $('clock').textContent='00:00';
+  $('phaseTitle').textContent='SESIÓN';
+  $('phase').textContent='¡Finalizado!';
+  $('details').textContent='';
+  $('fill').style.width='100%';
+  $('remaining').textContent='Restante: 00:00';
+  return;
+ }
+ const e=exercises[s.exIndex];
+ $('exercise').textContent=e.id+'. '+e.name;
+ $('instruction').textContent=s.kind==='announce'?'Escuchá el anuncio del ejercicio antes de arrancar.':'Seguí la indicación breve que anuncia la voz.';
+ $('exerciseDesc').textContent=e.desc;
+ $('dose').textContent=e.dose||'—';
+ $('equipment').textContent=e.equipment||'100 % manos libres.';
+ $('clock').textContent=fmt(remaining);
+ $('phaseTitle').textContent=
+  s.kind==='announce'?'PRÓXIMO EJERCICIO':
+  s.kind==='rest'?'DESCANSO':
+  s.kind==='transition'?'CAMBIO DE POSICIÓN':
+  'FASE DEL MOVIMIENTO';
+ $('phase').textContent=s.kind==='announce'?s.cueText:s.name;
+ $('details').textContent=[
+  s.series?'Serie '+s.series+(s.totalSeries?'/'+s.totalSeries:''):'',
+  s.rep&&s.totalReps?'Repetición '+s.rep+'/'+s.totalReps:'',
+  s.side?s.side:''
+ ].filter(Boolean).join(' · ');
+ const curTotal=s.kind==='announce'?(s.dynamicTotalSec||s.duration):s.duration;
+ const curElapsed=Math.max(0,curTotal-remaining);
+ $('fill').style.width=Math.min(100,Math.max(0,100*(curElapsed/Math.max(0.1,curTotal)))).toFixed(1)+'%';
+ const passed=segments.slice(0,idx).reduce((a,x)=>a+segPlannedDur(x),0)+(s.kind==='announce'?Math.min(curElapsed,segPlannedDur(s)):(s.duration-remaining));
+ const totalAll=totalPlannedSec();
+ $('elapsed').textContent='Transcurrido: '+fmt(passed);
+ $('remaining').textContent='Restante: '+fmt(Math.max(0,totalAll-passed));
+ document.querySelectorAll('.item[data-i]').forEach(b=>b.classList.toggle('active',Number(b.dataset.i)===s.exIndex));
+}
+
+function advance(silent=false){
+ const prevSeg=segments[idx];
+ if(prevSeg&&prevSeg.kind==='announce'&&segStartMs>0){
+  prevSeg.actualDuration=Math.max(0,Math.min(ANNOUNCE_CAP_MS/1000,(deadline-segStartMs)/1000));
+ }
+ idx++;
+ if(idx>=segments.length){
+  running=false;started=false;clearInterval(interval);interval=null;remaining=0;segStartMs=0;
+  sound(900,.2);sound(1100,.25,.25);
+  speak('Rutina finalizada. Buen trabajo.');
+  $('start').disabled=false;$('pause').disabled=true;$('status').textContent='Sesión completada';
+  syncWakeLock();
+  display();
+  return false;
+ }
+ remaining=segments[idx].duration;
+ segStartMs=Date.now();
+ deadline=segStartMs+remaining*1000;
+ if(!silent)enter();
+ return true;
+}
+
+function tick(){
+ if(!running)return;
+ const now=Date.now();
+ if(now>=deadline){
+  let safety=0;
+  let stepped=0;
+  // Si el sistema durmio y vencieron varias fases juntas, avanzar sin tormenta de pitidos/TTS.
+  while(running&&now>=deadline&&safety<1000){
+   safety++;
+   stepped++;
+   const carryMs=now-deadline;
+   const hasMore=advance(true);
+   if(!hasMore)return;
+   const nextDurMs=segments[idx].duration*1000;
+   segStartMs=now-carryMs;
+   if(carryMs>=nextDurMs){
+    deadline=segStartMs+nextDurMs;
+   }else{
+    deadline=segStartMs+nextDurMs;
+    break;
+   }
+  }
+  if(running){
+   enter();
+   if(stepped>1){
+    $('status').textContent='En curso (sincronizado tras pausa del sistema)';
+   }
+  }
+ }
+ if(!running)return;
+ remaining=Math.max(0,(deadline-now)/1000);
+ const s=segments[idx];
+ if($('lastbeep').checked&&s.kind==='work'&&remaining<=.5&&remaining>0&&lastBeep!==idx){sound(950,.4);lastBeep=idx}
+ display();
+}
+
+function play(){
+ if(!segments.length)build();
+ if(idx>=segments.length){idx=0;remaining=segments[0].duration}
+ const firstStart=!started;
+ const s=segments[idx];
+ if(firstStart){
+  started=true;
+  if(!remaining)remaining=s.duration;
+  segStartMs=Date.now();
+  deadline=segStartMs+remaining*1000;
+  running=true;
+  enter();
+ }else{
+  running=true;
+  if(s.kind==='announce'&&s.dynamicTotalSec===undefined){
+   // Se pauso mientras se anunciaba el ejercicio: relanzar anuncio limpio
+   enter();
+  }else{
+   segStartMs=Date.now()-(s.kind==='announce'?(Math.max(0,(s.dynamicTotalSec||s.duration)-remaining)*1000):0);
+   deadline=Date.now()+remaining*1000;
+  }
+ }
+ clearInterval(interval);interval=setInterval(tick,50);
+ $('start').disabled=true;$('pause').disabled=false;$('pause').textContent='⏸ Pausar';
+ $('status').textContent='En curso';
+ syncWakeLock();
+ display();
+}
+
+function pause(){
+ if(running){
+  remaining=Math.max(0,(deadline-Date.now())/1000);
+  running=false;clearInterval(interval);interval=null;
+  $('pause').textContent='▶ Continuar';$('status').textContent='En pausa';
+  stopSpeech();
+  syncWakeLock();
+ }else if(started)play();
+}
+
+function reset(skipWake=false){
+ running=false;started=false;clearInterval(interval);interval=null;
+ idx=0;segStartMs=0;
+ segments.forEach(s=>{s.actualDuration=undefined;s.dynamicTotalSec=undefined});
+ remaining=segments[0]?.duration||0;lastBeep=-1;
+ $('start').disabled=false;$('pause').disabled=true;$('pause').textContent='⏸ Pausar';
+ $('status').textContent='Listo para comenzar';
+ stopSpeech();
+ if(!skipWake)syncWakeLock();
+ display();
+}
+
+function jump(i){
+ const k=segments.findIndex(s=>s.exIndex===i);
+ if(k<0)return;
+ const was=running;
+ reset(was);idx=k;remaining=segments[k].duration;display();
+ if(was)play();
+}
+
+function step(delta){
+ if(!segments.length)return;
+ const i=segments[idx]?.exIndex??0;
+ jump(Math.max(0,Math.min(exercises.length-1,i+delta)));
+}
+
+function switchMode(m){
+ if(mode===m&&exercises.length)return;
+ mode=m;exercises=m==='main'?mainExercises:dailyExercises;
+ $('tabMain').classList.toggle('selected',m==='main');
+ $('tabDaily').classList.toggle('selected',m==='daily');
+ $('routineLabel').textContent=m==='main'?'Bloque de entrenamiento · 5 ejercicios':'Pausa postural diaria · 3 minutos';
+ $('transition').disabled=m==='daily';
+ build();reset();
+}
+
+$('start').onclick=()=>{sound(700,.08);play()};
+$('pause').onclick=pause;
+$('reset').onclick=()=>reset(false);
+$('next').onclick=()=>step(1);
+$('previous').onclick=()=>step(-1);
+$('tabMain').onclick=()=>switchMode('main');
+$('tabDaily').onclick=()=>switchMode('daily');
+['abReps','abRest','bridgeReps','sqReps','transition'].forEach(id=>$(id).addEventListener('change',()=>{build();reset()}));
+
+$('wakeBtn').onclick=toggleWakeButton;
+document.addEventListener('visibilitychange',()=>{
+ if(document.visibilityState==='visible'&&shouldKeepScreenOn()){syncWakeLock()}
+});
+$('keepScreen').addEventListener('change',()=>{
+ if(!$('keepScreen').checked&&running)manualKeepOn=false;
+ syncWakeLock();
+});
+$('keepScreenPaused').addEventListener('change',()=>{
+ if(!$('keepScreenPaused').checked&&started&&!running)manualKeepOn=false;
+ syncWakeLock();
+});
+
+exercises=mainExercises;
+build();reset();
+</script>
+</body></html>
