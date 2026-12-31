@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0b1220">
-<title>Rutina puente · Rodilla izquierda y control motor</title>
+<title>Rutina puente · Semana 1 (6 ej. + espejo)</title>
 <style>
 :root{color-scheme:dark;--bg:#0b1220;--panel:#162238;--line:#30435e;--a:#53d6d0;--text:#f4f7fc;--muted:#aebdd1}
 *{box-sizing:border-box}body{margin:0;background:linear-gradient(150deg,#0b1220,#17263c);font:16px system-ui,Arial,sans-serif;color:var(--text)}
@@ -30,16 +30,16 @@ label{display:flex;flex-direction:column;gap:5px;color:var(--muted);font-size:.9
 </head>
 <body><main>
 <h1>Entrenador · Rutina puente</h1>
-<p class="sub">Rodilla izquierda, cadera y control motor · 100 % manos libres y sin bandas en los pies · Funciona sin internet</p>
-<div class="kit"><strong>Equipamiento general:</strong> colchoneta, silla estable, pared, almohada/toalla y mini-bandas circulares (cortas/anchas). 100 % manos libres y sin bandas en los pies.</div>
+<p class="sub">Semana 1 · 3 días (48–72 h entre sesiones, sin CENIT) · Cero carga en codo derecho · Funciona sin internet</p>
+<div class="kit"><strong>Equipamiento general (Semana 1):</strong> silla común estable, pared lisa, colchoneta o piso firme, almohada, toalla doblada, mini-banda circular liviana (Azul Light) y zapatillas con buen agarre (o descalzo sobre piso antideslizante; nunca medias en piso liso).</div>
 <div class="badges"><button id="wakeBtn" class="btn-sm" type="button" aria-pressed="false">🌙 Pantalla normal</button></div>
 <p id="displayHint" class="display-hint">En la app Android usa bloqueo nativo de pantalla (FLAG_KEEP_SCREEN_ON) y voz nativa TextToSpeech.</p>
 <nav class="tabs" aria-label="Rutinas">
-<button id="tabMain" class="selected" type="button">Días principales<br><small>Bloque de 5 ejercicios</small></button>
+<button id="tabMain" class="selected" type="button">Días principales<br><small>Semana 1 · 6 ej. + espejo</small></button>
 <button id="tabDaily" type="button">Días no principales<br><small>Pausa postural · 3 min</small></button>
 </nav>
 <section class="panel">
-<div class="row"><span class="label" id="routineLabel">Bloque de entrenamiento · 5 ejercicios</span><span class="muted" id="total">—</span></div>
+<div class="row"><span class="label" id="routineLabel">Rutina principal · Semana 1 (6 ej. + espejo)</span><span class="muted" id="total">—</span></div>
 <h2 id="exercise">Preparación inicial</h2>
 <p id="instruction" class="muted">Las indicaciones y el equipamiento aparecen debajo del temporizador.</p>
 <div class="note"><strong id="phaseTitle">Fase del ejercicio</strong><div class="clock" id="clock">00:00</div><div class="phase" id="phase">Esperando</div><div class="details" id="details"></div></div>
@@ -55,31 +55,39 @@ label{display:flex;flex-direction:column;gap:5px;color:var(--muted);font-size:.9
 </section>
 <section class="panel" id="exerciseInfo">
 <h2>Sobre este ejercicio</h2>
+<p id="exerciseGoalWrap" hidden><strong>Objetivo:</strong> <span id="exerciseGoal" class="muted">—</span></p>
 <p id="exerciseDesc" class="muted">La descripción aparecerá aquí al seleccionar un ejercicio.</p>
+<p id="exerciseAvoidWrap" hidden><strong>Errores a evitar:</strong> <span id="exerciseAvoid" class="muted">—</span></p>
 <p><strong>Dosis:</strong> <span id="dose" class="muted">—</span></p>
 <p><strong>Equipamiento:</strong> <span id="equipment" class="muted">—</span></p>
 </section>
 <section class="panel">
 <h2>Configuración</h2>
 <div class="settings">
-<label>Abducción de cadera<select id="abReps"><option value="10">10 repeticiones por lado</option><option value="11">11 repeticiones por lado</option><option value="12" selected>12 repeticiones por lado</option></select></label>
-<label>Descanso abducción (s)<select id="abRest"><option value="45">45 s</option><option value="50" selected>50 s</option><option value="60">60 s</option></select></label>
-<label>Puente de glúteos largo<select id="bridgeReps"><option value="10">10 repeticiones</option><option value="11">11 repeticiones</option><option value="12" selected>12 repeticiones</option></select></label>
-<label>Media sentadilla a silla<select id="sqReps"><option value="10">10 repeticiones</option><option value="11">11 repeticiones</option><option value="12" selected>12 repeticiones</option></select></label>
-<label>Tiempo para cambiar de posición (s)<input id="transition" type="number" min="0" max="60" value="15"></label>
+<label>Ej. 1 · Ritmo respiración<select id="ex1Rhythm"><option value="4-6" selected>4-6 · 4 s in / 6 s ex (recomendado · descarga)</option><option value="4-4-2">4-4-2 · 4 s in / 4 s ex / 2 s descanso</option><option value="3-5">3-5 · 3 s in / 5 s ex (más corto)</option><option value="3-3-3-1">3-3-3-1 · Canto (suspensión garganta abierta)</option></select></label>
+<label>Mini Wall Sit (s)<select id="wsDur"><option value="15">15 s (alivio)</option><option value="20">20 s</option><option value="25">25 s</option><option value="30" selected>30 s</option></select></label>
+<label>Descanso Mini Wall Sit (s)<select id="wsRest"><option value="60" selected>60 s</option><option value="75">75 s</option><option value="90">90 s</option></select></label>
+<label>Ej. 3 · Glúteo medio<select id="ex3Opt"><option value="A" selected>Opción A · Ostras (banda Azul Light)</option><option value="B">Opción B · Abducción lateral (sin banda)</option></select></label>
+<label>Ej. 3 · Repeticiones por lado<select id="gmReps"><option value="10" selected>10 repeticiones por lado</option><option value="11">11 repeticiones por lado</option><option value="12">12 repeticiones por lado</option></select></label>
+<label>Ej. 3 · Descanso entre ciclos (s)<select id="gmRest"><option value="30">30 s</option><option value="40" selected>40 s</option><option value="45">45 s</option></select></label>
+<label>Ej. 4 · Series de puente<select id="brSets"><option value="2">2 series (alivio)</option><option value="3" selected>3 series</option></select></label>
+<label>Ej. 4 · Repeticiones de puente<select id="brReps"><option value="10" selected>10 repeticiones</option><option value="11">11 repeticiones</option><option value="12">12 repeticiones</option></select></label>
+<label>Ej. 4 · Descanso puente (s)<select id="brRest"><option value="45">45 s</option><option value="50" selected>50 s</option><option value="60">60 s</option></select></label>
+<label>Ej. 6 · Gemelo/sóleo (s)<select id="stDur"><option value="25">25 s por variante</option><option value="30" selected>30 s por variante</option></select></label>
+<label>Transición base entre ejercicios (s)<input id="transition" type="number" min="0" max="60" value="30"></label>
 <label>Volumen<select id="volume"><option value="0.35">Normal</option><option value="0.15">Bajo</option><option value="0.65">Alto</option><option value="0">Silencio</option></select></label>
 <label class="check"><input id="voice" type="checkbox" checked> Anunciar ejercicios y fases</label>
 <label class="check"><input id="lastbeep" type="checkbox" checked> Pitido en los últimos 0,5 s de cada fase</label>
 <label class="check"><input id="keepScreen" type="checkbox" checked> Mantener pantalla encendida mientras corre</label>
 <label class="check"><input id="keepScreenPaused" type="checkbox"> Mantener encendida también en pausa</label>
 </div>
-<p class="muted">Cada movimiento tiene fases independientes. El reloj cuenta la fase actual y anuncia el cambio. Los descansos se cronometran completos; en ejercicios de pie, el descanso es sentado.</p>
+<p class="muted">El anuncio de cada ejercicio se reproduce dentro de su tiempo de descanso/transición (al inicio y en los últimos 4 s) sin sumar segundos extra al finalizar; solo el Ej. 1 (o con transición en 0) usa un breve anuncio inicial. En Días principales, la transición base aplica al menos 60 s tras Mini Wall Sit y Ej. 3 (y 35–45 s en cambios de colchoneta/espejo).</p>
 </section>
 
 <section class="panel"><h2>Ejercicios de esta pestaña</h2><div id="list" class="list"></div></section>
 <section class="panel">
-<p class="warning"><strong>Reglas de control:</strong> molestia leve de hasta 3/10 únicamente si no aumenta durante las 24 horas siguientes ni deja rigidez o hinchazón. Si aparece dolor agudo, tirón en la pata de ganso o detrás de la rodilla, reducí rango o detené el ejercicio. Respetá el formato 100 % manos libres y sin bandas en los pies; no agregues carga para brazos, codo derecho ni hombros por fuera de lo indicado en kinesiología. En las sentadillas y transferencias de peso, mantené micro-flexión constante sin trabar las rodillas.</p>
-<p class="muted">La rutina principal reproduce el bloque de 5 ejercicios: 1) movilidad dorsal suave en silla (entrada en calor, 2 min), 2) abducción de cadera de costado contra la pared con mini-banda sobre rodillas, 3) puente de glúteos largo sobre talones, 4) media sentadilla a silla sin trabar rodillas, y 5) transferencia de peso frente al espejo (5A) + Dead Bug solo de piernas (5B).</p>
+<p class="warning"><strong>Reglas de control · Semana 1 (Semáforo 24 h):</strong> puede aparecer fatiga muscular normal o una sensación leve alrededor de la rodilla izquierda (≤ 3/10) siempre que no aumente la sobrecarga ni deje rigidez nueva al día siguiente. Si algún ejercicio incrementa síntomas a las 24 h (rodilla izquierda o zona paravertebral lumbar derecha), reducilo a 2 series o acortá el rango/tiempo en la siguiente sesión. <strong>Restricciones activas:</strong> cero carga, apoyo o tracción sobre el codo derecho (usá solo el brazo izquierdo para apoyarte o tirar de la toalla); dedos del pie derecho relajados; nunca medias en piso liso. No agregues ejercicios, no alargues el puente, no pases a Mini Wall Slide dinámico ni subas la tensión de la banda durante Semana 1.</p>
+<p class="muted">Secuencia principal (Semana 1): 1) Movilidad dorsal suave en silla con respiración diafragmática → 2) Mini Wall Sit isométrico (30°–45°) → 3) Glúteo medio contra la pared (Opción A: ostras con mini-banda Azul Light / Opción B: abducción lateral sin banda) → 4) Puente de glúteos en palanca estándar → 5) Dead Bug con deslizamiento de talones (Heel Slides) → 5B) Transferencia de peso frente al espejo → 6) Estiramiento estático suave de gemelo y sóleo (cierre). La pestaña «Días no principales» no se modificó.</p>
 </section>
 <footer>Mantené la pestaña visible para mayor precisión. En la app Android, el botón «Pantalla normal / Pantalla activa» usa FLAG_KEEP_SCREEN_ON y la voz usa el motor TextToSpeech nativo del teléfono (funciona sin internet). El archivo funciona localmente, sin conexión a internet. No reemplaza la evaluación ni las indicaciones de CENIT/kinesiología.</footer>
 </main>
@@ -87,94 +95,181 @@ label{display:flex;flex-direction:column;gap:5px;color:var(--muted);font-size:.9
 const $=id=>document.getElementById(id);
 let audio=null,segments=[],idx=0,running=false,started=false,remaining=0,deadline=0,interval=null,lastBeep=-1,mode='main',exercises=[];
 let wakeLock=null,manualKeepOn=false,wakeReqToken=0;
-let ttsToken=0,ttsTimer=null,currentUtterance=null,segStartMs=0,nativeTtsCbs={};
+let ttsToken=0,ttsTimer=null,currentUtterance=null,segStartMs=0,preCueIdx=-1,nativeTtsCbs={};
 const ANNOUNCE_MIN_MS=2000,ANNOUNCE_PAD_MS=1000,ANNOUNCE_CAP_MS=6000,ANNOUNCE_EST_SEC=3;
 const fmt=s=>{s=Math.max(0,Math.ceil(s));return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')};
 
 const mainExercises=[
 {
  id:'1',
- name:'Movilidad dorsal suave en silla (Entrada en calor — 2 min)',
+ name:'Movilidad dorsal suave en silla con respiración diafragmática',
  cueName:'Movilidad dorsal en silla',
  pos:'Sentado en silla',
- dose:'2x8 repeticiones lentas (~2 min total).',
- desc:'Sentado derecho, brazos cruzados flojos sobre el pecho (sin exigir el codo derecho). Inhalá abriendo el pecho hacia arriba apoyando la espalda alta en el respaldo sin arquear la cintura; exhalá volviendo.',
+ goal:'Activar la respiración diafragmática lenta (~6 resp/min) en 360°, soltar la espalda alta y bajar la tensión de cuello y trapecio superior sin exigir el codo derecho ni la zona lumbar.',
+ dose:'2x8 repeticiones (por defecto 4 s inhalar + 6 s exhalar = 10 s/rep; 25 s de pausa entre series; ~3:08 total). Ajustable en Configuración (4-6, 4-4-2 o 3-5).',
+ desc:'Sentate derecho en tu silla estable, pies totalmente apoyados al ancho de hombros, respaldo a la mitad de la espalda alta (si el borde es duro, apoyá una toalla doblada encima). Cruzá los brazos flojos sobre el pecho dejando el codo derecho relajado, hombros bajos, mandíbula suelta y mirada al frente (mentón apenas recogido, sin tirar la cabeza atrás). Chequéalo con una respiración previa: el aire va hacia abajo (costillas bajas en 360° — frente, costados y apenas abdomen — dejando el pecho alto y los hombros quietos). Fase 1 (Inhalar · 4 s): inhalá lento por la nariz tomando un 70–80 % del aire mientras abrís suavemente el pecho hacia arriba y atrás apoyando la espalda alta en el respaldo, con la cintura baja quieta y neutra. Fase 2 (Exhalar · 6 s): exhalá despacio por labios fruncidos (o boca suave/nariz), dejando que las costillas bajen hacia adentro y el abdomen acompañe hacia adentro de forma suave mientras volvés a vertical neutra y soltás los hombros pesados. Si elegís 4-4-2, los 2 s finales son descanso natural sin aire (no apnea forzada). Si elegís la variante vocal 3-3-3-1 (tipo Farinelli), mantené la garganta abierta durante los 3 s de suspensión (sosteniendo costillas, NUNCA cerrando la glotis ni tensando cuello) y soltá todo en el último segundo. Si sentís mareo o falta de aire, acortá el ritmo o volvé a tu respiración normal.',
+ avoid:'Respirar alto subiendo hombros o clavículas hacia las orejas; inflar la panza de golpe tomando poco aire real; arquear la zona lumbar en vez de mover la espalda alta; tirar el mentón o la cabeza hacia atrás; aguantar el aire con tensión en garganta o mandíbula; apretar el brazo derecho contra el pecho.',
  type:'reps',
- equipment:'Silla estable con respaldo. 100 % manos libres.',
+ equipment:'Silla común estable con respaldo a media espalda (y toalla doblada si el respaldo es duro). Sin apoyo ni carga en el codo derecho.',
  series:2,
  reps:8,
- phases:[
-  ['Inhalar · abrir pecho hacia arriba (sin arquear cintura)',3,'Inhalar'],
-  ['Exhalar · volver lento',3,'Exhalar']
- ],
- rest:24
+ optId:'ex1Rhythm',
+ options:{
+  '4-6':{
+   dose:'2x8 repeticiones (4 s inhalar + 6 s exhalar = 10 s/rep · ~6 resp/min; pausa 25 s entre series).',
+   phases:[
+    ['Inhalar nariz · costillas 360° y abrir pecho',4,'Inhalar'],
+    ['Exhalar suave (labios fruncidos) · volver y soltar hombros',6,'Exhalar']
+   ]
+  },
+  '4-4-2':{
+   dose:'2x8 repeticiones (4 s inhalar + 4 s exhalar + 2 s descanso post-exhalación = 10 s/rep · ~6 resp/min; pausa 25 s).',
+   phases:[
+    ['Inhalar nariz · costillas 360° y abrir pecho',4,'Inhalar'],
+    ['Exhalar suave (labios fruncidos) · volver neutro',4,'Exhalar'],
+    ['Descanso natural sin aire · hombros flojos',2,'Descanso']
+   ]
+  },
+  '3-5':{
+   dose:'2x8 repeticiones (3 s inhalar + 5 s exhalar = 8 s/rep · ritmo más corto; pausa 25 s).',
+   phases:[
+    ['Inhalar nariz · costillas 360° y abrir pecho',3,'Inhalar'],
+    ['Exhalar suave · volver y bajar hombros',5,'Exhalar']
+   ]
+  },
+  '3-3-3-1':{
+   dose:'2x8 repeticiones (3 s inhalar + 3 s suspensión garganta abierta + 3 s exhalar + 1 s soltar = 10 s/rep · variante vocal tipo Farinelli; pausa 25 s). Para descarga de cuello/trapecio sigue siendo preferible 4-6.',
+   phases:[
+    ['Inhalar nariz · costillas 360° y abrir pecho',3,'Inhalar'],
+    ['Suspender con garganta abierta (sin cerrar glotis)',3,'Suspender'],
+    ['Exhalar parejo · volver a vertical neutra',3,'Exhalar'],
+    ['Soltar y relajar cuello/abdomen',1,'Soltar']
+   ]
+  }
+ },
+ rest:25,
+ restName:'Pausa respirando normal · hombros sueltos',
+ minTrans:0
 },
 {
  id:'2',
- name:'Abducción de cadera de costado contra la pared (Glúteo medio)',
- cueName:'Abducción de cadera',
- pos:'Acostado de costado contra la pared',
- dose:'3x10–12 por lado (descanso 45–60 s). Empezá siempre por la pierna derecha e igual volumen con la izquierda.',
- desc:'Espalda, cola y talones pegados a la pared, toallita doblada bajo la cintura de abajo y mini-banda 3 cm por encima de las rodillas. Al acostarte sobre tu lado derecho, apoyá el brazo derecho relajado hacia adelante sobre una almohada para no comprimir el codo. Subí la pierna estirada 15–20 cm deslizando el talón por la pared con la punta del pie mirando al frente (1 s arriba, 1 s pausa, 3 s bajada). Empezá siempre por la pierna derecha y hacé igual volumen con la izquierda.',
- type:'bilateral',
- equipment:'Colchoneta, pared, toallita doblada bajo la cintura, almohada para apoyar el brazo derecho y mini-banda circular corta/ancha 3 cm por encima de las rodillas (sin bandas en los pies).',
+ name:'Mini Wall Sit isométrico en pared (30°–45°)',
+ cueName:'Mini Wall Sit',
+ pos:'De pie contra la pared · descanso sentado',
+ goal:'Fortalecer cuádriceps y mejorar la tolerancia a la carga de la rodilla izquierda con máxima estabilidad y cero riesgo de inclinarte hacia adelante o caerte.',
+ dose:'3x20–30 s (descanso 60–90 s sentado en silla).',
+ desc:'Con zapatillas de buen agarre (o descalzo antideslizante; nunca medias). Silla estable al lado para descansar. Espalda contra pared lisa, pies un paso adelante al ancho de hombros, puntas rectas o apenas abiertas y dedos relajados. Brazos flojos a los costados o cruzados suaves. Apoyá omóplatos y sacro/glúteos manteniendo tu curva lumbar natural (sin aplastar ni arquear de más la zona lumbar derecha). Deslizá la espalda apenas un cuarto de recorrido (~30°–45° de flexión, muy arriba de 90°), pantorrillas casi verticales y rodillas sobre tobillos sin pasar las puntas ni hundirse adentro. Sostené inmóvil repartiendo peso parejo entre talones y mediopiés, respirando continuo. Para terminar, empujá parejo con ambas piernas sin usar la mano derecha y frená arriba sin trabar rodillas. Sentate inmediato.',
+ avoid:'No lo hagas en medias en piso liso; no bajes cerca de 90°; no dejes pies muy pegados a la pared; no aguantes la respiración; no te empujes con la mano derecha al subir. Si hay pinchazo atrás/adentro de la rodilla izquierda o tensión lumbar derecha, bajá menos grados o acortá a 15–20 s.',
+ type:'timed',
+ equipment:'Pared lisa, silla común estable al lado y zapatillas con buen agarre (o descalzo antideslizante; nunca medias).',
  series:3,
- repsId:'abReps',
- restId:'abRest',
- sideLabels:['Pierna derecha','Pierna izquierda'],
- sideSwitchLabel:'Cambiar a pierna izquierda · brazo derecho en almohada',
- sideSwitchDuration:10,
+ durationId:'wsDur',
+ duration:30,
  phases:[
-  ['Subir pierna estirada (15–20 cm)',1,'Subir'],
-  ['Pausa arriba',1,'Pausa'],
-  ['Bajar lento por la pared',3,'Bajar']
+  ['Sostener 30°–45° · respirar continuo',30,'Sostener']
  ],
- rest:50
+ restId:'wsRest',
+ rest:60,
+ restName:'Descanso sentado en silla',
+ minTrans:30
 },
 {
  id:'3',
- name:'Puente de glúteos largo sobre talones (Isquiosurales + Glúteo mayor)',
- cueName:'Puente largo sobre talones',
- pos:'Acostado boca arriba',
- dose:'3x10–12 (descanso 60 s).',
- desc:'Boca arriba, brazos flojos a los costados, apoyando solo los talones un paso más adelante de lo habitual (puntas levantadas para no cargar el dedo gordo derecho). Subí la cadera 10–12 cm manteniendo la curva lumbar natural (sin exagerar retroversión), sostené 2 s sintiendo la parte trasera de los muslos y bajá en 3 s apoyando ambos lados parejos. Es el freno muscular directo contra el bloqueo posterior de la rodilla.',
- type:'reps',
- equipment:'Colchoneta. 100 % manos libres, apoyando solo los talones.',
+ name:'Glúteo medio de costado contra la pared',
+ cueName:'Glúteo medio contra la pared',
+ pos:'Acostado de costado contra la pared',
+ goal:'Fortalecer abductores y rotadores externos de cadera sin reclutar de más la zona lumbar derecha ni el tensor de la fascia lata.',
+ dose:'3x10–12 por lado (empezando siempre por pierna derecha; mismo volumen en ambos lados).',
+ type:'bilateral',
+ optId:'ex3Opt',
+ options:{
+  A:{
+   name:'Glúteo medio de costado: Ostras contra la pared (Opción A · banda Azul)',
+   cueName:'Ostras contra la pared',
+   desc:'Acostate de costado pegando espalda, glúteos y talones contra la pared. Almohada bajo la cabeza y toalla doblada bajo el hueco de la cintura de abajo. Caderas a ~45° y rodillas a ~90° con ambos pies juntos; mini-banda liviana (Azul Light) 3 cm por encima de las rodillas. Al acostarte sobre el lado derecho (para trabajar la izquierda), dejá el brazo derecho extendido y relajado hacia adelante sobre una almohada, nunca aplastado debajo del cuerpo. Empezá siempre por pierna derecha arriba (lado izquierdo abajo) e igual volumen con izquierda. Mantené talones pegados y cadera fija contra la pared: abrí la rodilla hacia el techo en 1 s sin rodar la pelvis, sostené 1 s en el costado del glúteo y bajá lento en 3 s sin rebotar.',
+   equipment:'Colchoneta o piso firme, pared lisa, almohada (cabeza y brazo derecho), toalla doblada (cintura) y mini-banda circular liviana Azul Light.',
+   phases:[
+    ['Abrir rodilla (sin rodar pelvis)',1,'Abrir'],
+    ['Sostener arriba · glúteo lateral',1,'Pausa'],
+    ['Bajar lento sin rebotar',3,'Bajar']
+   ]
+  },
+  B:{
+   name:'Glúteo medio de costado: Abducción lateral sin banda (Opción B)',
+   cueName:'Abducción lateral sin banda',
+   desc:'Misma base de Opción A (almohada bajo cabeza, toalla doblada bajo cintura de abajo y brazo derecho adelante sobre almohada al acostarte sobre el lado derecho), pero SIN mini-banda: pierna de abajo flexionada a ~45° para estabilizar la pelvis y pierna de arriba estirada en línea con el tronco (sin adelantarse), con el talón rozando suavemente la pared. Empezá siempre por pierna derecha arriba e igual volumen con izquierda. Con la punta del pie mirando al frente (no al techo), elevá la pierna 15–20 cm deslizando el talón por la pared en 1 s sin acortar la cintura ni tirar con la espalda baja derecha, sostené 1 s en el glúteo lateral y bajá lento en 3 s sin desplomar.',
+   equipment:'Colchoneta o piso firme, pared lisa, almohada (cabeza y brazo derecho) y toalla doblada (cintura). Sin banda.',
+   phases:[
+    ['Subir pierna estirada (15–20 cm)',1,'Subir'],
+    ['Sostener arriba · glúteo lateral',1,'Pausa'],
+    ['Bajar lento sin desplomar',3,'Bajar']
+   ]
+  }
+ },
+ avoid:'No ruedes la pelvis hacia atrás para abrir más; si tira la zona derecha de la espalda baja en vez del costado del glúteo, reducí la altura y verificá la toalla bajo la cintura; no aplastes el codo derecho contra el piso.',
  series:3,
- repsId:'bridgeReps',
- phases:[
-  ['Subir cadera 10–12 cm (curva lumbar natural)',2,'Subir'],
-  ['Sostener arriba · sentir isquiosurales',2,'Pausa'],
-  ['Bajar parejo y lento',3,'Bajar']
- ],
- rest:60
+ repsId:'gmReps',
+ restId:'gmRest',
+ sideLabels:['Pierna derecha','Pierna izquierda'],
+ sideSwitchLabel:'Cambiar a pierna izquierda · brazo derecho en almohada',
+ sideSwitchDuration:12,
+ rest:40,
+ restName:'Descanso antes del siguiente ciclo',
+ minTrans:60
 },
 {
  id:'4',
- name:'Media sentadilla a silla sin trabar rodillas (Tolerancia de rodilla izquierda)',
- cueName:'Media sentadilla a silla',
- pos:'De pie · descanso sentado en la misma silla',
- dose:'3x10–12 (descanso 60 s sentado en la misma silla).',
- desc:'Pies paralelos ancho de hombros, peso 50/50 en talón y mediopié, brazos cruzados flojos. Bajá lento en 3 s hasta apoyar suavemente en la silla (1 s de pausa), subí parejo y frená justo antes de trabar las rodillas (micro-flexión constante).',
+ name:'Puente de glúteos en palanca estándar (Semana 1)',
+ cueName:'Puente de glúteos',
+ pos:'Acostado boca arriba',
+ goal:'Fortalecer glúteo mayor e isquiosurales sin sobrecargar la inserción distal en la cara trasera/interna de la rodilla izquierda.',
+ dose:'3x10–12 repeticiones (descanso 45–60 s boca arriba). Si hay sobrecarga, bajá a 2 series.',
+ desc:'Acostate boca arriba con brazos relajados extendidos a los costados y palmas cómodas (cero tensión en codo derecho). Doblá rodillas a ~90° (en Semana 1 NO alejes los pies todavía), pies paralelos al ancho de caderas, apoyados planos con los dedos completamente relajados (NO levantes las puntas). Respirá tranquilo con espalda baja neutra (sin aplastarla fuerte). Exhalando suave, empujá parejo ambos talones y mediopiés para despegar la pelvis en bloque en 1 s, subiendo 10–12 cm hasta alinear rodillas, caderas y hombros (sin hiperextender cintura). Sostené 2 s sintiendo glúteos y parte trasera de muslos parejos (pelvis nivelada, rodillas estables). Bajá lento en 3 s apoyando ambos lados a la vez inhalando.',
+ avoid:'No subas arqueando la zona lumbar derecha; no apoyes solo las puntas ni levantes los dedos tensando el dedo gordo; si sentís calambre o sobrecarga aguda atrás/adentro de la rodilla izquierda, acercá talones 3–4 cm hacia la cola o bajá a 2 series.',
  type:'reps',
- equipment:'Silla estable (para el apoyo suave y el descanso sentado). 100 % manos libres.',
+ equipment:'Colchoneta o piso firme (brazos relajados a los costados, sin accesorios).',
+ seriesId:'brSets',
  series:3,
- repsId:'sqReps',
+ repsId:'brReps',
+ restId:'brRest',
  phases:[
-  ['Bajar lento hasta la silla',3,'Bajar'],
-  ['Pausa · apoyo suave en silla',1,'Pausa'],
-  ['Subir parejo sin trabar rodillas',2,'Subir']
+  ['Exhalar · subir pelvis 10–12 cm (dedos relajados)',1,'Subir'],
+  ['Sostener arriba · glúteos e isquios',2,'Pausa'],
+  ['Inhalar · bajar lento ambos lados parejos',3,'Bajar']
  ],
- rest:60,
- restName:'Descanso sentado en la misma silla'
+ rest:50,
+ minTrans:60
 },
 {
- id:'5A',
+ id:'5',
+ name:'Dead Bug con deslizamiento de talones en el suelo (Heel Slides)',
+ cueName:'Dead Bug con deslizamiento de talones',
+ pos:'Acostado boca arriba',
+ goal:'Entrenar estabilidad abdominal y control lumbopélvico sin exigir flexores de cadera ni irritar la zona paravertebral derecha.',
+ dose:'3x8 por pierna (16 deslizamientos alternados por serie; descanso 30–60 s).',
+ desc:'Acostado boca arriba, rodillas dobladas y ambos pies apoyados ancho de caderas (en Semana 1 NO levantes los pies a 90°). Brazos totalmente quietos y relajados en el piso (cero carga en codo derecho), espalda baja neutra. Inhalá suave por nariz hacia costillas bajas. Al exhalar lento por la boca (3 s), deslizá el talón derecho hacia adelante manteniendo la cintura completamente quieta (sin arquear ni rotar pelvis; no hace falta estirar al 100 %). Inhalá suave (3 s) deslizando el talón de vuelta. Repetí igual con la pierna izquierda, alternando derecha e izquierda.',
+ avoid:'No levantes las piernas en el aire a 90°; no aguantes la respiración; no deslices rápido dejando arquear la cintura ni tensar la zona lumbar derecha; no aprietes hombros ni manos contra el piso.',
+ type:'alternating',
+ equipment:'Colchoneta o piso firme (brazos quietos y relajados en el piso).',
+ series:3,
+ reps:8,
+ sideLabels:['Pierna derecha','Pierna izquierda'],
+ phases:[
+  ['Exhalar · deslizar talón (cintura neutra)',3],
+  ['Inhalar · volver talón con control',3,'Volver']
+ ],
+ rest:45,
+ minTrans:35
+},
+{
+ id:'5B',
  name:'Transferencia de peso frente al espejo',
  cueName:'Transferencia de peso',
  pos:'De pie frente al espejo · descanso sentado',
+ goal:'Entrenar control motor y alineación de la rodilla izquierda en carga bipodal frente al espejo.',
  dose:'2x60 s (descanso sentado).',
- desc:'Pelvis atrás sobre talones, rodillas blandas, lado derecho de la pelvis nivelado; trasladá ~65 % del peso a derecha (3 s), centro 50/50, ~65 % a izquierda vigilando que la rodilla izquierda no se trabe ni se hunda hacia adentro.',
+ desc:'Pelvis atrás sobre talones, rodillas blandas, lado derecho de la pelvis nivelado; trasladá ~65 % del peso a derecha (3 s), centro 50/50, ~65 % a izquierda vigilando que la rodilla izquierda no se trabe ni se hunda hacia adentro. Al pararte desde la colchoneta, usá solo el brazo izquierdo si necesitás apoyo.',
+ avoid:'No trabes la rodilla izquierda ni dejes que se hunda hacia adentro; no uses el brazo derecho para empujarte al levantarte.',
  type:'timed',
  equipment:'Espejo y silla estable cercana para el descanso sentado. 100 % manos libres.',
  series:2,
@@ -186,25 +281,33 @@ const mainExercises=[
   ['Centro 50/50',1,'Centro']
  ],
  rest:60,
- restName:'Descanso sentado'
+ restName:'Descanso sentado',
+ minTrans:45
 },
 {
- id:'5B',
- name:'Dead Bug solo de piernas',
- cueName:'Dead Bug de piernas',
- pos:'Acostado boca arriba',
- dose:'3x8 por lado (alternando piernas).',
- desc:'Boca arriba, brazos quietos en el piso, deslizá o extendé una pierna en 3 s manteniendo la cintura estable y neutra.',
- type:'alternating',
- equipment:'Colchoneta. Brazos quietos en el piso, 100 % manos libres.',
- series:3,
- reps:8,
- sideLabels:['Pierna derecha','Pierna izquierda'],
+ id:'6',
+ name:'Estiramiento estático suave de gemelo y sóleo (Cierre)',
+ cueName:'Estiramiento de gemelo y sóleo',
+ pos:'De pie frente a la pared (solo mano izquierda)',
+ goal:'Mejorar la flexibilidad del complejo gemelo-sóleo y la dorsiflexión del tobillo sin comprimir el codo derecho ni presionar los dedos del pie.',
+ dose:'2 series de 25–30 s de gemelo + 25–30 s de sóleo por pierna (alternando izquierda → derecha).',
+ desc:'De pie frente a pared lisa apoyando únicamente la mano izquierda a la altura del pecho (brazo derecho colgando relajado al costado, sin apoyarse ni empujar). Paso atrás con la pierna a estirar, ambos pies al frente y talón trasero apoyado. (Alternativa sentado: toalla larga rodeando el mediopié — nunca los dedos — tirando suavemente solo con mano izquierda). Gemelo: rodilla trasera estirada sin trabarla fuerte hacia atrás, flexionando rodilla delantera hasta tensión suave (25–30 s). Sóleo: misma pierna, sin despegar talón trasero, doblá levemente la rodilla de atrás bajando apenas la cadera (25–30 s). Cambiá de pierna y repetí.',
+ avoid:'No empujes la pared con la mano derecha; no despegues el talón trasero del piso; no trabes violentamente hacia atrás la rodilla izquierda en gemelo; no estires hasta dolor agudo.',
+ type:'bilateral',
+ equipment:'Pared lisa (solo mano izquierda). Alternativa sentado: silla estable y toalla larga en el mediopié.',
+ series:2,
+ reps:1,
+ durationId:'stDur',
+ sideLabels:['Pierna izquierda','Pierna derecha'],
+ sideSwitchLabel:'Cambiar a pierna derecha · solo mano izquierda',
+ sideSwitchDuration:8,
  phases:[
-  ['Deslizar / extender pierna (cintura neutra)',3],
-  ['Volver con control',2,'Volver']
+  ['Gemelo · rodilla trasera estirada sin trabar',30,'Gemelo'],
+  ['Sóleo · rodilla trasera levemente doblada',30,'Sóleo']
  ],
- rest:45
+ rest:8,
+ restName:'Cambiar a pierna izquierda · serie 2',
+ minTrans:30
 }
 ];
 
@@ -257,39 +360,60 @@ function announceLabelFor(e,hasTransition){
  return 'Ejercicio '+idSpoken+'. '+spokenName;
 }
 
+function resolveExercise(e){
+ if(e.optId&&e.options){
+  const keys=Object.keys(e.options);
+  const k=$(e.optId)?$(e.optId).value:keys[0];
+  const opt=e.options[k]||e.options[keys[0]];
+  return {...e,...opt};
+ }
+ return e;
+}
+
 function build(){
  segments=[];
  const transition=Math.max(0,Math.min(60,Number($('transition').value)||0));
- exercises.forEach((e,i)=>{
-  const hasTrans=Boolean(i&&transition);
-  if(hasTrans)add(i,'Preparar posición · '+e.pos,transition,'transition');
-  if(mode==='main'){
-   const spokenName=e.cueName||e.name;
+ exercises.forEach((raw,i)=>{
+  const e=resolveExercise(raw);
+  const transDur=transition>0?Math.max(transition,mode==='main'?(e.minTrans||0):0):0;
+  const hasTrans=Boolean(i&&transDur);
+  const spokenName=e.cueName||e.name;
+  if(hasTrans){
+   const transMeta={};
+   if(mode==='main'&&transDur>=5){
+    transMeta.preCueAt=transDur>=8?4:3;
+    transMeta.preCueText='Comenzamos '+spokenName;
+    transMeta.preCueTitle='PRÓXIMO EJERCICIO · POR COMENZAR';
+   }
+   add(i,'Preparar posición · '+e.pos,transDur,'transition',transMeta);
+  }
+  if(mode==='main'&&!hasTrans){
    add(i,'Anuncio · '+spokenName,ANNOUNCE_CAP_MS/1000,'announce',{
-    cueText:announceLabelFor(e,hasTrans),
+    cueText:announceLabelFor(e,false),
     plannedDuration:ANNOUNCE_EST_SEC,
-    hasTransition:hasTrans
+    hasTransition:false
    });
   }
   const restDur=e.restId?Number($(e.restId).value):(e.rest||0);
+  const holdDur=e.durationId?Number($(e.durationId).value):(e.duration||0);
+  const sets=e.seriesId?Number($(e.seriesId).value):(e.series||1);
   if(e.type==='timed'){
-   const sets=e.series||1;
    for(let set=1;set<=sets;set++){
     let elapsed=0,cycle=0;
-    while(elapsed<e.duration){
+    while(elapsed<holdDur){
      cycle++;
      for(const [name,d,cue] of e.phases){
-      if(elapsed>=e.duration)break;
-      const actual=Math.min(d,e.duration-elapsed);
+      if(elapsed>=holdDur)break;
+      const effD=e.phases.length===1?holdDur:d;
+      const actual=Math.min(effD,holdDur-elapsed);
       add(i,name,actual,'work',{cue,series:sets>1?set:undefined,totalSeries:sets>1?sets:undefined,rep:cycle});
       elapsed+=actual;
      }
     }
-    if(set<sets)add(i,e.restName||'Descanso sentado',restDur,'rest',{series:set,totalSeries:sets});
+    if(set<sets&&restDur>0)add(i,e.restName||'Descanso sentado',restDur,'rest',{series:set,totalSeries:sets,...(mode==='main'&&restDur>=12?{preCueAt:3,preCueText:'Serie '+(set+1),preCueTitle:'POR COMENZAR · SERIE '+(set+1)}:{})});
    }
    return;
   }
-  const sets=e.series||1;
   const reps=e.repsId?Number($(e.repsId).value):(e.reps||1);
   for(let set=1;set<=sets;set++){
    if(e.type==='alternating'){
@@ -308,11 +432,14 @@ function build(){
     for(let si=0;si<sides.length;si++){
      if(si)add(i,e.sideSwitchLabel||('Cambiar de lado · '+sides[si]),e.sideSwitchDuration||10,'transition',{sideSwitch:true});
      for(let r=1;r<=reps;r++){
-      e.phases.forEach(([name,d,cue])=>add(i,name,d,'work',{cue,series:set,totalSeries:sets,rep:r,totalReps:reps,side:sides[si]}));
+      e.phases.forEach(([name,d,cue])=>{
+       const effD=e.durationId?holdDur:d;
+       add(i,name,effD,'work',{cue,series:set,totalSeries:sets,rep:r,totalReps:reps,side:sides[si]});
+      });
      }
     }
    }
-   if(set<sets)add(i,e.restName||(e.pos.includes('De pie')?'Descanso sentado':'Descanso'),restDur,'rest',{series:set,totalSeries:sets});
+   if(set<sets&&restDur>0)add(i,e.restName||(e.pos.includes('De pie')?'Descanso sentado':'Descanso'),restDur,'rest',{series:set,totalSeries:sets,...(mode==='main'&&restDur>=12?{preCueAt:3,preCueText:'Serie '+(set+1),preCueTitle:'POR COMENZAR · SERIE '+(set+1)}:{})});
   }
  });
  renderList();
@@ -321,7 +448,8 @@ function build(){
 
 function renderList(){
  const box=$('list');box.replaceChildren();
- exercises.forEach((e,i)=>{
+ exercises.forEach((raw,i)=>{
+  const e=resolveExercise(raw);
   const dur=segments.filter(s=>s.exIndex===i).reduce((a,s)=>a+segPlannedDur(s),0);
   const b=document.createElement('button');
   b.className='item';b.dataset.i=i;
@@ -561,6 +689,12 @@ function toggleWakeButton(){
 function shortCue(s){
  if(s.cue)return s.cue;
  const t=s.name.toLowerCase();
+ if(t.includes('gemelo'))return 'Gemelo';
+ if(t.includes('sóleo')||t.includes('soleo'))return 'Sóleo';
+ if(t.includes('suspender'))return 'Suspender';
+ if(t.includes('soltar'))return 'Soltar';
+ if(t.includes('abrir'))return 'Abrir';
+ if(t.includes('descanso'))return 'Descanso';
  if(t.includes('inhal'))return 'Inhalar';
  if(t.includes('exhal'))return 'Exhalar';
  if(t.includes('pausa')||t.includes('sostener')||t.includes('apoyo'))return 'Pausa';
@@ -577,8 +711,8 @@ function shortCue(s){
 }
 
 function enter(){
- const s=segments[idx];if(!s)return;lastBeep=-1;
- const e=exercises[s.exIndex],prev=segments[idx-1];
+ const s=segments[idx];if(!s)return;lastBeep=-1;preCueIdx=-1;
+ const e=resolveExercise(exercises[s.exIndex]),prev=segments[idx-1];
 
  // Fase dedicada de pre-anuncio (solo en Días principales)
  if(s.kind==='announce'){
@@ -655,6 +789,8 @@ function display(){
  if(!s){
   $('exercise').textContent='Rutina completada';
   $('instruction').textContent='Terminaste la secuencia.';
+  $('exerciseGoalWrap').hidden=true;
+  $('exerciseAvoidWrap').hidden=true;
   $('exerciseDesc').textContent='Completaste todos los ejercicios de esta pestaña.';
   $('dose').textContent='—';
   $('equipment').textContent='—';
@@ -666,22 +802,28 @@ function display(){
   $('remaining').textContent='Restante: 00:00';
   return;
  }
- const e=exercises[s.exIndex];
+ const e=resolveExercise(exercises[s.exIndex]);
  $('exercise').textContent=e.id+'. '+e.name;
  $('instruction').textContent=s.kind==='announce'?'Escuchá el anuncio del ejercicio antes de arrancar.':'Seguí la indicación breve que anuncia la voz.';
+ $('exerciseGoalWrap').hidden=!e.goal;
+ $('exerciseGoal').textContent=e.goal||'';
  $('exerciseDesc').textContent=e.desc;
+ $('exerciseAvoidWrap').hidden=!e.avoid;
+ $('exerciseAvoid').textContent=e.avoid||'';
  $('dose').textContent=e.dose||'—';
  $('equipment').textContent=e.equipment||'100 % manos libres.';
  $('clock').textContent=fmt(remaining);
+ const inPreCue=Boolean(preCueIdx===idx&&s.preCueText);
  $('phaseTitle').textContent=
+  inPreCue?(s.preCueTitle||'POR COMENZAR'):
   s.kind==='announce'?'PRÓXIMO EJERCICIO':
   s.kind==='rest'?'DESCANSO':
   s.kind==='transition'?'CAMBIO DE POSICIÓN':
   'FASE DEL MOVIMIENTO';
- $('phase').textContent=s.kind==='announce'?s.cueText:s.name;
+ $('phase').textContent=inPreCue?s.preCueText:(s.kind==='announce'?s.cueText:s.name);
  $('details').textContent=[
   s.series?'Serie '+s.series+(s.totalSeries?'/'+s.totalSeries:''):'',
-  s.rep&&s.totalReps?'Repetición '+s.rep+'/'+s.totalReps:'',
+  s.rep&&s.totalReps>1?'Repetición '+s.rep+'/'+s.totalReps:'',
   s.side?s.side:''
  ].filter(Boolean).join(' · ');
  const curTotal=s.kind==='announce'?(s.dynamicTotalSec||s.duration):s.duration;
@@ -748,6 +890,11 @@ function tick(){
  if(!running)return;
  remaining=Math.max(0,(deadline-now)/1000);
  const s=segments[idx];
+ if(s.preCueAt&&s.preCueText&&remaining<=s.preCueAt&&remaining>0.4&&preCueIdx!==idx){
+  preCueIdx=idx;
+  sound(720,.12);sound(1000,.14,.2);
+  speak(s.preCueText,null,260);
+ }
  if($('lastbeep').checked&&s.kind==='work'&&remaining<=.5&&remaining>0&&lastBeep!==idx){sound(950,.4);lastBeep=idx}
  display();
 }
@@ -795,7 +942,7 @@ function reset(skipWake=false){
  running=false;started=false;clearInterval(interval);interval=null;
  idx=0;segStartMs=0;
  segments.forEach(s=>{s.actualDuration=undefined;s.dynamicTotalSec=undefined});
- remaining=segments[0]?.duration||0;lastBeep=-1;
+ remaining=segments[0]?.duration||0;lastBeep=-1;preCueIdx=-1;
  $('start').disabled=false;$('pause').disabled=true;$('pause').textContent='⏸ Pausar';
  $('status').textContent='Listo para comenzar';
  stopSpeech();
@@ -822,7 +969,7 @@ function switchMode(m){
  mode=m;exercises=m==='main'?mainExercises:dailyExercises;
  $('tabMain').classList.toggle('selected',m==='main');
  $('tabDaily').classList.toggle('selected',m==='daily');
- $('routineLabel').textContent=m==='main'?'Bloque de entrenamiento · 5 ejercicios':'Pausa postural diaria · 3 minutos';
+ $('routineLabel').textContent=m==='main'?'Rutina principal · Semana 1 (6 ej. + espejo)':'Pausa postural diaria · 3 minutos';
  $('transition').disabled=m==='daily';
  build();reset();
 }
@@ -834,7 +981,7 @@ $('next').onclick=()=>step(1);
 $('previous').onclick=()=>step(-1);
 $('tabMain').onclick=()=>switchMode('main');
 $('tabDaily').onclick=()=>switchMode('daily');
-['abReps','abRest','bridgeReps','sqReps','transition'].forEach(id=>$(id).addEventListener('change',()=>{build();reset()}));
+['ex1Rhythm','wsDur','wsRest','ex3Opt','gmReps','gmRest','brSets','brReps','brRest','stDur','transition'].forEach(id=>$(id).addEventListener('change',()=>{build();reset()}));
 
 $('wakeBtn').onclick=toggleWakeButton;
 document.addEventListener('visibilitychange',()=>{
